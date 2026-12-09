@@ -1,0 +1,14 @@
+
+streamlit
+plotly
+streamlit-option-menu
+pandas
+numpy
+scikit-learn
+joblib
+Pillow
+streamlit-aggrid
+shap
+reportlab
+matplotlib
+openpyxl
