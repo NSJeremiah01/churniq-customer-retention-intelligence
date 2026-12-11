@@ -4,7 +4,7 @@
 
 ChurnIQ is an interactive customer churn analysis and retention platform built with Python and Streamlit. It helps businesses understand customer behaviour, identify customers who may leave, assess individual customer risk, and explore practical retention actions.
 
-**Live application:** [Open ChurnIQ](https://churniq-customer-retention-intelligence-zw4afoskqfn6mcoufcdwcc.streamlit.app/)  
+**Live application:** [Open ChurnIQ](https://churniq-customer-retention-intelligence-zw4afoskqfn6mcoufdcwcc.streamlit.app/)  
 **Source code:** [GitHub repository](https://github.com/NSJeremiah01/churniq-customer-retention-intelligence)
 
 ---
