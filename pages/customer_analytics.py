@@ -122,7 +122,7 @@ with chart_col1:
   
   st.plotly_chart(
     fig_gender,
-    use_container_width=True
+    width="stretch"
   )
   
   with chart_col2:
@@ -172,7 +172,7 @@ with chart_col1:
     
     st.plotly_chart(
       fig_contract,
-      use_container_width=True
+      width="stretch"
     )
     
     
@@ -202,7 +202,7 @@ fig_tenure.update_layout(
 
 st.plotly_chart(
   fig_tenure,
-  use_container_width=True
+ width="stretch"
 )
 
 st.divider()
@@ -264,7 +264,7 @@ with service_col1:
   
   st.plotly_chart(
     fig_internet,
-    use_container_width=True
+    width="stretch"
   )
   
   
@@ -299,7 +299,7 @@ with service_col2:
   
   st.plotly_chart(
     fig_payment,
-    use_container_width=True
+    width="stretch"
   )
   
   
@@ -331,7 +331,7 @@ fig_billing.update_layout(
 
 st.plotly_chart(
   fig_billing,
-  use_container_width=True
+  width="stretch"
 )
 
 
@@ -362,6 +362,6 @@ fig_phone.update_layout(
 
 st.plotly_chart(
   fig_phone,
-  use_container_width=True
+  width="stretch"
 )
     

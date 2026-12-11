@@ -154,7 +154,7 @@ with st.form("customer_churn_form"):
   
   submitted = st.form_submit_button(
     "Predict Customer Churn",
-    use_container_width=True
+    width="stretch"
   )
   
 if submitted:

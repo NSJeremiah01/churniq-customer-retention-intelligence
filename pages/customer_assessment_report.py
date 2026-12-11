@@ -543,7 +543,7 @@ try:
         data=pdf_file,
         file_name="ChurnIQ_Customer_Assessment.pdf",
         mime="application/pdf",
-        use_container_width=True
+       width="stretch"
     )
 
     st.success(

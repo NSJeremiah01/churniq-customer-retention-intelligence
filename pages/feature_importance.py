@@ -410,7 +410,7 @@ fig.update_traces(
 
 st.plotly_chart(
     fig,
-    use_container_width=True
+   width="stretch"
 )
 
 
@@ -460,7 +460,7 @@ fig_encoded.update_traces(
 
 st.plotly_chart(
     fig_encoded,
-    use_container_width=True
+    width="stretch"
 )
 
 
@@ -490,7 +490,7 @@ display_df = display_df.drop(
 
 st.dataframe(
     display_df,
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -557,7 +557,7 @@ fig_permutation.update_traces(
 
 st.plotly_chart(
     fig_permutation,
-    use_container_width=True
+    width="stretch"
 )
 
 st.subheader("Permutation Importance Ranking")
@@ -567,7 +567,7 @@ st.dataframe(
         "Importance": "{:.5f}",
         "Std": "{:.5f}"
     }),
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -647,7 +647,7 @@ try:
 
     st.pyplot(
         fig_shap_bar,
-        use_container_width=True
+        width="stretch"
     )
 
     plt.close(fig_shap_bar)
@@ -685,7 +685,7 @@ try:
 
     st.pyplot(
         fig_shap_beeswarm,
-        use_container_width=True
+        width="stretch"
     )
 
     plt.close(fig_shap_beeswarm)
@@ -816,7 +816,7 @@ try:
     
     st.pyplot(
        fig_waterfall,
-       use_container_width=True 
+       width="stretch" 
     )
     
     plt.close(fig_waterfall)
@@ -858,7 +858,7 @@ try:
                 "Feature Value": "{:.3f}",
                 "SHAP Value": "{:.3f}"
             }),
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
     

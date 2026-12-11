@@ -174,7 +174,7 @@ fig.update_layout(
 
 st.plotly_chart(
   fig,
-  use_container_width=True
+  width="stretch"
 )
 
 
@@ -220,7 +220,7 @@ comparison = comparison.rename(
 
 st.dataframe(
     comparison,
-    use_container_width=True
+    width="stretch"
 )
 
 
@@ -254,7 +254,7 @@ st.write(
 
 st.dataframe(
   filtered_customers,
-  use_container_width=True
+  width="stretch"
 )
 
 
@@ -293,7 +293,7 @@ with col1:
         data=all_customers.to_csv(index=False).encode("utf-8"),
         file_name="all_customer_risk_report.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
 with col2:
@@ -305,7 +305,7 @@ with col2:
         data=low_risk_customers.to_csv(index=False).encode("utf-8"),
         file_name="low_risk_customers.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
 with col3:
@@ -317,7 +317,7 @@ with col3:
         data=medium_risk_customers.to_csv(index=False).encode("utf-8"),
         file_name="medium_risk_customers.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
 with col4:
@@ -329,5 +329,5 @@ with col4:
         data=high_risk_customers.to_csv(index=False).encode("utf-8"),
         file_name="high_risk_customers.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )

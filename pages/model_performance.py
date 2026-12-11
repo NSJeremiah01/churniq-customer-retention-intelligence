@@ -165,7 +165,7 @@ fig_cm.update_layout(
   height=450
 )
 
-st.plotly_chart(fig_cm, use_container_width=True)
+st.plotly_chart(fig_cm, width="stretch")
 
 st.caption(
   "True Negatives: correctly predicted non-churners. "
@@ -216,7 +216,7 @@ if len(np.unique(y_true_binary)) == 2:
     height=450
   )
   
-  st.plotly_chart(fig_roc, use_container_width=True)
+  st.plotly_chart(fig_roc, width="stretch")
   
   st.subheader("Precision-Recall Curve")
   
@@ -248,7 +248,7 @@ if len(np.unique(y_true_binary)) == 2:
     height=450
   )
   
-  st.plotly_chart(fig_pr, use_container_width=True)
+  st.plotly_chart(fig_pr, width="stretch")
   
   col1, col2 = st.columns(2)
   col1.metric("ROC-AUC", f"{roc_auc:.3f}")
@@ -377,5 +377,5 @@ else:
   
   st.plotly_chart(
     fig,
-    use_container_width=True
+    width="stretch"
   )

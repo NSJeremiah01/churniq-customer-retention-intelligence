@@ -68,7 +68,7 @@ with st.form("quick_churn_form"):
 
     submitted = st.form_submit_button(
         "Predict Customer Churn",
-        use_container_width=True
+        width="stretch"
     )
 
 # Prediction And Risk Assessment

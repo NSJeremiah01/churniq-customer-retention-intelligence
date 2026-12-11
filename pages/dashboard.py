@@ -177,14 +177,14 @@ with col5:
   
 with col6:
   st.metric(
-    "Estimated Monthly Revenue aat Risk",
+    "Estimated Monthly Revenue at Risk",
     f"${historical_churned_charges:,.2f}"
   )
   
 st.caption(
   "Revenue at risk represents the monthly charges associated with "
   "customers who have churned in the historical dataset. "
-  "It is not aa forecast of future losses. "
+  "It is not a forecast of future losses. "
 )
 
 st.divider()
@@ -219,7 +219,7 @@ with chart1:
     font_color="#F1F5F9"
   )
   
-  st.plotly_chart(fig, use_container_width=True)
+  st.plotly_chart(fig, width="stretch")
   
 with chart2:
   churn_by_contract = (
@@ -246,7 +246,7 @@ with chart2:
     coloraxis_showscale=False
   )
   
-  st.plotly_chart(fig, use_container_width=True)
+  st.plotly_chart(fig, width="stretch")
   
 st.divider()
 
@@ -281,7 +281,7 @@ with chart3:
     coloraxis_showscale= False
   )
   
-  st.plotly_chart(fig, use_container_width=True)
+  st.plotly_chart(fig, width="stretch")
   
 with chart4:
   churn_by_internet = (
@@ -307,7 +307,7 @@ with chart4:
     coloraxis_showscale=False
   )
   
-  st.plotly_chart(fig, use_container_width=True)
+  st.plotly_chart(fig, width="stretch")
   
   
   
@@ -352,7 +352,7 @@ fig.update_layout(
   coloraxis_showscale=False
 )
 
-st.plotly_chart(fig, use_container_width=True)
+st.plotly_chart(fig, width="stretch")
 
 st.divider()
 

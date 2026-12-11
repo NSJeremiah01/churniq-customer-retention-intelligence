@@ -168,7 +168,7 @@ priority_customers = all_customers.sort_values(
 
 st.dataframe(
     priority_customers,
-    use_container_width=True
+    width="stretch"
 )
 
 
@@ -271,7 +271,7 @@ st.dataframe(
             "Recommended Action"
         ]
     ],
-    use_container_width=True
+    width="stretch"
 )
 
 
@@ -298,7 +298,7 @@ if not at_risk.empty:
         data=campaign_csv,
         file_name="retention_campaign_list.csv",
         mime="text/csv",
-        use_container_width=True
+        width="stretch"
     )
 
 else:

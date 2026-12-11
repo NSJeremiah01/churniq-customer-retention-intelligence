@@ -92,7 +92,7 @@ if uploaded_file is not None:
 
         st.dataframe(
             df.head(),
-            use_container_width=True
+            width="stretch"
         )
 
         # Validate uploaded columns
@@ -146,7 +146,7 @@ if uploaded_file is not None:
                 st.session_state.get("bulk_results_hash") != file_hash
                 and st.button(
                     "Predict Customer Churn",
-                    use_container_width=True
+                    width="stretch"
                 )
             ):
 
@@ -243,7 +243,7 @@ if "bulk_results" in st.session_state:
 
         st.dataframe(
             results,
-            use_container_width=True
+           width="stretch"
         )
 
         # ------------------------------------------
@@ -275,7 +275,7 @@ if "bulk_results" in st.session_state:
                 ).encode("utf-8"),
                 file_name="churn_yes.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
         with col2:
@@ -287,7 +287,7 @@ if "bulk_results" in st.session_state:
                 ).encode("utf-8"),
                 file_name="churn_no.csv",
                 mime="text/csv",
-                use_container_width=True
+               width="stretch"
             )
 
         with col3:
@@ -299,7 +299,7 @@ if "bulk_results" in st.session_state:
                 ).encode("utf-8"),
                 file_name="all_customer_predictions.csv",
                 mime="text/csv",
-                use_container_width=True
+                width="stretch"
             )
 
         st.divider()
@@ -312,7 +312,7 @@ if "bulk_results" in st.session_state:
         
         if st.button(
             "🗑️ Clear Current Results",
-            use_container_width=True
+           width="stretch"
         ):
 
             current_hash = st.session_state.get(
