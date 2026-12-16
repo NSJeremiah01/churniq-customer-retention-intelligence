@@ -1,8 +1,9 @@
+
 streamlit>=1.51.0
 plotly
 pandas<3.0.0
-numpy<2.3.0
-scikit-learn
+numpy==2.5.5
+scikit-learn==1.9.1
 joblib
 Pillow
 streamlit-aggrid
