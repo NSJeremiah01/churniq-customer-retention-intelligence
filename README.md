@@ -76,7 +76,7 @@ The Core Platform includes:
 - **Retention Strategy:** helps translate churn findings into practical retention actions.
 - **Customer Risk Segments:** groups customers according to their predicted churn risk.
 - **Model Performance:** presents model evaluation results.
-- **Feature Importance:** explores model drivers using built-in feature importance, permutation importance, and SHAP explanations, including individual-customer explanations.
+- **Feature Importance:** explores model drivers using built-in feature importance, permutation importance, and   individual-customer explanations.
 
 > **Evaluation note:** The displayed Core Platform Logistic Regression results use the model's standard `predict()` output, while the Random Forest results shown use a 0.30 probability threshold. Because the thresholds differ, this is not a strictly like-for-like threshold comparison. The results are reported as produced in the project notebook.
 
@@ -141,7 +141,7 @@ The project reports classification metrics that are appropriate for a churn clas
 - **Data processing:** Pandas, NumPy
 - **Machine learning:** Scikit-learn
 - **Visualisation:** Plotly, Matplotlib
-- **Model interpretation:** SHAP
+- 
 - **PDF reporting:** ReportLab
 - **Development:** Jupyter Notebook, Visual Studio Code
 - **Deployment:** Streamlit Community Cloud

@@ -7,6 +7,5 @@ scikit-learn==1.9.1
 joblib
 Pillow
 streamlit-aggrid
-shap
 reportlab
 matplotlib
