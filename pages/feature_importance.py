@@ -6,7 +6,6 @@ import plotly.express as px
 import joblib
 
 from pathlib import Path
-from sklearn.inspection import permutation_importance
 
 
 # --------------------------------------------------
@@ -62,53 +61,6 @@ except FileNotFoundError:
     st.stop()
 
 
-# --------------------------------------------------
-# CACHED PERMUTATION IMPORTANCE
-# --------------------------------------------------
-
-@st.cache_data(show_spinner=False)
-def calculate_permutation_importance(
-    model_path,
-    data_path,
-    model_signature,
-    data_signature,
-    sample_size=500,
-    repeats=5
-):
-    # Load model and interpretation data
-    pipeline = joblib.load(model_path)
-    data = pd.read_csv(data_path)
-
-    X = data.drop(columns=["Churn"])
-    y = data["Churn"]
-
-    # Select a reproducible sample
-    X_sample = X.sample(
-        n=min(sample_size, len(X)),
-        random_state=42
-    )
-
-    y_sample = y.loc[X_sample.index]
-
-    # Calculate permutation importance
-    result = permutation_importance(
-        pipeline,
-        X_sample,
-        y_sample,
-        scoring="roc_auc",
-        n_repeats=repeats,
-        random_state=42,
-        n_jobs=-1
-    )
-
-    return pd.DataFrame({
-        "Feature": X.columns,
-        "Importance": result.importances_mean,
-        "Std": result.importances_std
-    }).sort_values(
-        "Importance",
-        ascending=False
-    )
 
 
 
@@ -397,88 +349,6 @@ st.dataframe(
     hide_index=True
 )
 
-
-# --------------------------------------------------
-# PERMUTATION IMPORTANCE
-# --------------------------------------------------
-
-st.divider()
-
-st.subheader("🔄 Permutation Importance")
-
-st.write(
-    """
-    Permutation Importance measures how much the model's
-    predictive performance decreases when the information
-    in a feature is randomly shuffled.
-
-    A larger decrease indicates that the model relies more
-    heavily on that feature.
-    """
-)
-
-with st.spinner("Calculating permutation importance..."):
-
-    permutation_df = calculate_permutation_importance(
-        str(MODEL_PATH),
-        str(DATA_PATH),
-        MODEL_SIGNATURE,
-        DATA_SIGNATURE,
-        sample_size=500,
-        repeats=5
-    )
-
-top_permutation = (
-    permutation_df
-    .head(10)
-    .sort_values("Importance", ascending=True)
-)
-
-fig_permutation = px.bar(
-    top_permutation,
-    x="Importance",
-    y="Feature",
-    orientation="h",
-    error_x="Std",
-    text=top_permutation["Importance"].map(
-        lambda value: f"{value:.4f}"
-    ),
-    title="Top 10 Features - Permutation Importance"
-)
-
-fig_permutation.update_layout(
-    xaxis_title="Decrease in ROC-AUC",
-    yaxis_title="Customer Feature",
-    height=550,
-    showlegend=False
-)
-
-fig_permutation.update_traces(
-    textposition="outside",
-    cliponaxis=False
-)
-
-st.plotly_chart(
-    fig_permutation,
-    width="stretch"
-)
-
-st.subheader("Permutation Importance Ranking")
-
-st.dataframe(
-    permutation_df.style.format({
-        "Importance": "{:.5f}",
-        "Std": "{:.5f}"
-    }),
-    width="stretch",
-    hide_index=True
-)
-
-st.caption(
-    "Positive importance means shuffling the feature "
-    "reduced ROC-AUC. Values near zero suggest little "
-    "measurable contribution under this evaluation."
-)
 
 
 
