@@ -530,24 +530,33 @@ st.divider()
 # Download PDF
 
 
-try:
 
-    pdf_file = generate_customer_report()
+# --------------------------------------------------
+# GENERATE AND DOWNLOAD PDF
+# --------------------------------------------------
+
+if st.button(
+    "Generate Customer Assessment PDF",
+    width="stretch"
+):
+
+    try:
+        st.session_state["customer_assessment_pdf"] = (
+            generate_customer_report()
+        )
+
+        st.success("PDF report generated successfully.")
+
+    except Exception as e:
+        st.error(f"Unable to generate PDF report: {e}")
+
+
+if "customer_assessment_pdf" in st.session_state:
 
     st.download_button(
         label="📥 Download Customer Assessment (PDF)",
-        data=pdf_file,
+        data=st.session_state["customer_assessment_pdf"],
         file_name="ChurnIQ_Customer_Assessment.pdf",
         mime="application/pdf",
-       width="stretch"
-    )
-
-    st.success(
-        "Your customer assessment report is ready."
-    )
-
-except Exception as e:
-
-    st.error(
-        f"Unable to generate PDF report: {e}"
+        width="stretch"
     )

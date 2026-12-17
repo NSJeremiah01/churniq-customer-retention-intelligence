@@ -6,6 +6,7 @@ from src.analytics import load_customer_data
 
 
 
+  
 st.markdown("""
 <style>
     .stApp{
@@ -59,11 +60,7 @@ st.markdown("""
 </style>         
 """, unsafe_allow_html=True)
 
-@st.cache_data
-def get_data():
-  return load_customer_data()
-
-df = get_data().copy()
+df = load_customer_data()
 
 if df.empty:
   st.error("The customer dataet is empty.")
