@@ -22,11 +22,7 @@ from reportlab.platypus import (
 
 # Page Configuration
 
-st.set_page_config(
-    page_title="Customer Assessment Report",
-    page_icon="📄",
-    layout="wide"
-)
+
 
 
 

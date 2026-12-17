@@ -8,11 +8,6 @@ from src.simple_predictions import predict_simple_customer
 # Page Configuration
 
 
-st.set_page_config(
-    page_title="Quick Churn Prediction",
-    page_icon="🎯",
-    layout="wide"
-)
 
 
 # Page Header

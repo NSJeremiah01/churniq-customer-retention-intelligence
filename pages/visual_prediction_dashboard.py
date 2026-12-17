@@ -3,11 +3,7 @@ import plotly.graph_objects as go
 
 #Page Configuration
 
-st.set_page_config(
-  page_title="Visual Prediction Dashboard",
-  page_icon="📊",
-  layout="wide"
-)
+
 
 # Retrieve Customer Assessment
 

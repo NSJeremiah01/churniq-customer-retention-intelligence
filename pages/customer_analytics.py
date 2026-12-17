@@ -5,11 +5,7 @@ import plotly.express as px
 from src.analytics import load_customer_data
 
 
-st.set_page_config(
-  page_title="Customer Analytics | ChurnIQ",
-  page_icon="📊",
-  layout="wide"
-)
+
 
 df = load_customer_data()
 
