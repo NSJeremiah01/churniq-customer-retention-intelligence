@@ -108,7 +108,7 @@ if risk_level == "High Risk":
       
 # Medium Risk Recommendations
 
-elif risk_level == "Meedium Risk":
+elif risk_level == "Medium Risk":
   
   recommendations.extend([
     {
